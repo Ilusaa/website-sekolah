@@ -8,14 +8,6 @@ import lokasiRoutes from './routes/lokasi.js';
 import beritaRoutes from './routes/berita.js';
 import kontakRoutes from './routes/Kontak.js';
 
-console.log('CEK VARIABEL:', {
-  host: process.env.DB_HOST,
-  user: process.env.DB_USER,
-  db: process.env.DB_NAME,
-  adaPassword: Boolean(process.env.DB_PASSWORD),
-  adaJwt: Boolean(process.env.JWT_SECRET),
-});
-
 const app = express();
 app.set('trust proxy', 1);
 app.use(helmet());
