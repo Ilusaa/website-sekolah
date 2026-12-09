@@ -7,6 +7,7 @@ import authRoutes from './routes/auth.js';
 import lokasiRoutes from './routes/lokasi.js';
 import beritaRoutes from './routes/berita.js';
 import kontakRoutes from './routes/Kontak.js';
+import adminRoutes from './routes/admin.js';
 
 const app = express();
 app.set('trust proxy', 1);
@@ -19,6 +20,7 @@ app.use('/api/auth', rateLimit({ windowMs: 15 * 60 * 1000, max: 30 }), authRoute
 app.use('/api/lokasi', lokasiRoutes);
 app.use('/api/berita', beritaRoutes);
 app.use('/api/Kontak', kontakRoutes);
+app.use('/api/admin', adminRoutes);
 
 app.get('/api/health', (_req, res) => res.json({ ok: true }));
 

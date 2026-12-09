@@ -5,6 +5,7 @@ import {
   ChevronDown, Menu, X,
 } from 'lucide-react';
 import { useAuth } from '../auth.jsx';
+import NotifPendaftar from './NotifPendaftar.jsx';
 import logo from '../assets/logo.jpeg';
 import './Navbar.css';
 
@@ -218,7 +219,10 @@ export default function Navbar() {
 
         <div className="aksi">
           {user ? (
-            <button className="btn btn-isi" onClick={keluar}><User size={16} /> Keluar</button>
+            <>
+              <NotifPendaftar />
+              <button className="btn btn-isi" onClick={keluar}><User size={16} /> Keluar</button>
+            </>
           ) : (
             <>
               <Link to="/daftar" className="btn btn-garis"><User size={16} /> Daftar</Link>

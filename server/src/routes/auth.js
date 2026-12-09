@@ -12,6 +12,8 @@ router.post('/daftar', async (req, res) => {
     const email = req.body.email?.trim().toLowerCase();
     const no_hp = req.body.no_hp?.trim();
     const { password } = req.body;
+    // Peran yang diminta. Belum berlaku sebelum admin menyetujui (status 'menunggu').
+    const role = ['siswa', 'guru'].includes(req.body.peran) ? req.body.peran : 'siswa';
 
     if (!nama || !nis_niy || !email || !no_hp || !password || password.length < 6)
       return res.status(400).json({ pesan: 'Isi semua kolom. Password minimal 6 karakter.' });
@@ -25,8 +27,8 @@ router.post('/daftar', async (req, res) => {
 
     const hash = await bcrypt.hash(password, 10);
     await pool.query(
-      'INSERT INTO users (nama, nis_niy, email, no_hp, password_hash) VALUES (?,?,?,?,?)',
-      [nama, nis_niy, email, no_hp, hash]
+      'INSERT INTO users (nama, nis_niy, email, no_hp, password_hash, role) VALUES (?,?,?,?,?,?)',
+      [nama, nis_niy, email, no_hp, hash, role]
     );
     res.status(201).json({
       pesan: 'Pendaftaran berhasil. Akun Anda menunggu persetujuan admin sekolah.',

@@ -15,6 +15,7 @@ import Dokumen from './pages/Dokumen.jsx';
 import Berita from './pages/Berita.jsx';
 import BeritaDetail from './pages/BeritaDetail.jsx';
 import Kontak from './pages/Kontak.jsx';
+import AdminPendaftar from './pages/AdminPendaftar.jsx';
 
 import PilihPeran from './pages/PilihPeran.jsx';
 import ProfilLayout from './pages/profil/ProfilLayout.jsx';
@@ -32,13 +33,20 @@ function Terkunci({ children }) {
   return user ? children : <Navigate to="/akses" state={{ dari: pathname }} replace />;
 }
 
+// Halaman khusus admin: belum login -> ke login admin; bukan admin -> ke beranda
+function KhususAdmin({ children }) {
+  const { user } = useAuth();
+  const { pathname } = useLocation();
+  if (!user) return <Navigate to="/login" state={{ dari: pathname, peran: 'admin' }} replace />;
+  return user.role === 'admin' ? children : <Navigate to="/" replace />;
+}
+
 // /akademik: arahkan sesuai peran (siswa -> halaman siswa, lainnya -> halaman guru)
 function AkademikArah() {
   const { user } = useAuth();
   const { pathname } = useLocation();
   if (!user) return <Navigate to="/akses" state={{ dari: pathname }} replace />;
-  // sesuaikan nama field jika di auth.jsx bukan "peran"
-  const tujuan = user.peran === 'siswa' ? '/akademik/siswa' : '/akademik/guru';
+  const tujuan = user.role === 'siswa' ? '/akademik/siswa' : '/akademik/guru';
   return <Navigate to={tujuan} replace />;
 }
 
@@ -82,6 +90,9 @@ export default function App() {
           <Route path="/dokumen/peserta-didik" element={<Terkunci><Dokumen kategori="peserta-didik" /></Terkunci>} />
           <Route path="/dokumen/akreditasi" element={<Terkunci><Dokumen kategori="akreditasi" /></Terkunci>} />
           <Route path="/dokumen/surat" element={<Terkunci><Dokumen kategori="surat" /></Terkunci>} />
+
+          {/* Admin */}
+          <Route path="/admin/pendaftar" element={<KhususAdmin><AdminPendaftar /></KhususAdmin>} />
 
           <Route path="*" element={<Segera judul="Halaman tidak ditemukan" />} />
         </Routes>

@@ -8,6 +8,9 @@ if (!nama || !email || !password || password.length < 8) {
   process.exit(1);
 }
 const hash = await bcrypt.hash(password, 10);
-await pool.query("INSERT INTO users (nama, email, password_hash, role) VALUES (?,?,?,'admin')", [nama, email, hash]);
+await pool.query(
+  "INSERT INTO users (nama, email, password_hash, role, status) VALUES (?,?,?,'admin','aktif')",
+  [nama, email.toLowerCase(), hash]
+);
 console.log('Admin dibuat:', email);
 process.exit(0);

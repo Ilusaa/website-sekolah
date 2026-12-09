@@ -1,0 +1,27 @@
+.adm { max-width: 1000px; margin: 0 auto; padding: 32px 20px; }
+.adm h1 { margin: 0 0 6px; }
+.adm-ket { margin: 0 0 20px; color: #555; }
+.adm-atas { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.adm-segar { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 999px; border: 2px solid #0b5d3b; background: #fff; color: #0b5d3b; font-weight: 700; cursor: pointer; }
+.adm-kosong { padding: 28px; text-align: center; background: #f4f8f6; border-radius: 12px; color: #444; }
+.adm-pesan { margin: 0 0 14px; padding: 10px 14px; border-radius: 10px; }
+.adm-pesan.info { background: #e6f4ec; color: #0b5d3b; }
+.adm-pesan.galat { background: #fdeaea; color: #b42323; }
+.adm-kartu { display: grid; grid-template-columns: 1fr auto; gap: 12px 20px; padding: 16px 18px; margin-bottom: 12px; border: 1px solid #d8e5de; border-radius: 12px; background: #fff; }
+.adm-kartu strong { font-size: 1.05rem; }
+.adm-kartu dl { margin: 8px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; font-size: 0.92rem; color: #444; }
+.adm-kartu dt { color: #777; }
+.adm-kartu dd { margin: 0; word-break: break-word; }
+.adm-aksi { display: flex; flex-direction: column; gap: 8px; min-width: 160px; }
+.adm-aksi select, .adm-aksi button { height: 40px; padding: 0 14px; border-radius: 999px; font: inherit; font-weight: 700; }
+.adm-aksi button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; }
+.adm-aksi select { border: 1px solid #b9cfc3; background: #fff; }
+.adm-setuju { border: 0; background: #0b5d3b; color: #fff; }
+.adm-tolak { border: 2px solid #b42323; background: #fff; color: #b42323; }
+.adm-aksi button:disabled { opacity: 0.6; cursor: wait; }
+.notif-pendaftar { position: relative; display: inline-flex; align-items: center; padding: 6px; color: inherit; }
+.notif-pendaftar span { position: absolute; top: -4px; right: -6px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: #b42323; color: #fff; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; }
+@media (max-width: 640px) {
+  .adm-kartu { grid-template-columns: 1fr; }
+  .adm-aksi { flex-direction: row; flex-wrap: wrap; }
+}
